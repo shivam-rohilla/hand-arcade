@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand-Controlled Mini Arcade ✋🎮</title>
+  <style>
+    :root { --bg:#0a0e1a; --text:#e8edff; --muted:#8390bb; --font:"Segoe UI",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:var(--font);
+      background: radial-gradient(circle at 50% -10%, #1a1f3d 0%, var(--bg) 60%) fixed;
+      color:var(--text); min-height:100vh;
+      display:flex; flex-direction:column; align-items:center;
+      padding:40px 22px;
+    }
+    header { text-align:center; margin-bottom:36px; max-width:680px; }
+    h1 { font-size:clamp(2.2rem,6vw,3.6rem); font-weight:800; letter-spacing:1px; }
+    h1 .g { background:linear-gradient(90deg,#38e1ff,#ff4d9d,#ffd93d); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { color:var(--muted); margin-top:12px; font-size:1.05rem; line-height:1.6; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; width:100%; max-width:900px; }
+    a.card {
+      display:block; text-decoration:none; color:var(--text);
+      background:linear-gradient(180deg,#131a2e,#1b2440);
+      border:1px solid rgba(255,255,255,0.08); border-radius:20px;
+      padding:28px 24px; transition:transform .18s, border-color .18s, box-shadow .18s;
+    }
+    a.card:hover { transform:translateY(-6px); border-color:rgba(255,255,255,0.25); box-shadow:0 18px 50px rgba(0,0,0,0.5); }
+    .emoji { font-size:3.4rem; display:block; margin-bottom:14px; }
+    .card h2 { font-size:1.4rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:0.95rem; line-height:1.5; }
+    .tag { display:inline-block; margin-top:14px; font-size:0.78rem; color:#7c5cff; font-weight:700; letter-spacing:1px; }
+    footer { margin-top:40px; color:var(--muted); font-size:0.85rem; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hand <span class="g">Arcade</span></h1>
+    <p class="sub">Three little experiments you play with your <b>webcam</b> and bare hands — powered by MediaPipe hand tracking, running entirely in your browser. Allow the camera and go.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="rps/">
+      <span class="emoji">✊✋✌️</span>
+      <h2>Rock Paper AI</h2>
+      <p>Shake your fist and throw. A mind-reading AI learns your patterns and counters your moves.</p>
+      <span class="tag">GESTURE · AI</span>
+    </a>
+    <a class="card" href="air-piano/">
+      <span class="emoji">🎹</span>
+      <h2>Air Piano</h2>
+      <p>Pinch in the air over floating keys to play notes — or switch to theremin mode. Both hands work.</p>
+      <span class="tag">PINCH · AUDIO</span>
+    </a>
+    <a class="card" href="fruit-ninja/">
+      <span class="emoji">🥷🍉</span>
+      <h2>Hand Fruit Ninja</h2>
+      <p>Your index finger is the blade. Swipe through fruit, dodge bombs, chase combos.</p>
+      <span class="tag">MOTION · GAME</span>
+    </a>
+  </div>
+
+  <footer>Built with MediaPipe Hands · No data leaves your device — all processing is local.</footer>
+</body>
+</html>

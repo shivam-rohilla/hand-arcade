@@ -1,0 +1,14 @@
+# Netlify config — static site, no build step.
+# The whole repo root is published as-is.
+[build]
+  publish = "."
+  command = ""
+
+# Camera (getUserMedia) requires a secure context. Netlify serves HTTPS by
+# default, which satisfies that. These headers just harden things a little.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer-when-downgrade"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(self), microphone=()"

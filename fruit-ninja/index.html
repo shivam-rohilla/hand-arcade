@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand Fruit Ninja 🥷🍉</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Hand&nbsp;<span class="grad">Fruit Ninja</span></h1>
+      <p class="tagline">Swipe your hand through the fruit. Dodge the 💣.</p>
+    </header>
+
+    <div class="stage">
+      <div class="video-wrap">
+        <video id="video" playsinline></video>
+        <canvas id="game"></canvas>
+
+        <!-- HUD -->
+        <div class="hud">
+          <div class="hud-left">
+            <span class="score" id="score">0</span>
+            <span class="best" id="best"></span>
+          </div>
+          <div class="hud-right">
+            <span class="lives" id="lives">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <div id="combo" class="combo"></div>
+        <div id="status" class="status">Loading model…</div>
+
+        <!-- overlays -->
+        <div id="startScreen" class="screen">
+          <h2>Ready?</h2>
+          <p>Use your index finger like a blade.<br/>Slice fruit, avoid bombs, don't let fruit fall.</p>
+          <button id="startBtn" class="btn primary" disabled>Loading camera…</button>
+        </div>
+        <div id="overScreen" class="screen" hidden>
+          <h2>Game Over</h2>
+          <p id="finalScore">Score: 0</p>
+          <button id="restartBtn" class="btn primary">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <footer><span class="tagline">Tip: good lighting + a plain background = sharper tracking.</span></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

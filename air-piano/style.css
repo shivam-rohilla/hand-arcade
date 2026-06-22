@@ -1,0 +1,88 @@
+:root {
+  --bg: #0a0e1a;
+  --panel: #131a2e;
+  --accent: #7c5cff;
+  --accent-2: #00e0c6;
+  --text: #e8edff;
+  --muted: #8390bb;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: radial-gradient(circle at 50% -10%, #1a1340 0%, var(--bg) 60%) fixed;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex; justify-content: center;
+  padding: 22px;
+}
+.app { width: 100%; max-width: 900px; }
+header { text-align: center; margin-bottom: 16px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: 1px; }
+h1 .grad {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.tagline { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+
+.stage { display: flex; justify-content: center; }
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+#video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scaleX(-1); /* selfie mirror */
+}
+#overlay {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  /* NOT mirrored — we mirror coordinates in JS so labels stay readable */
+}
+.status {
+  position: absolute; bottom: 10px; left: 10px;
+  background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 20px;
+  font-size: 0.8rem; color: var(--accent-2); backdrop-filter: blur(4px);
+}
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center; align-items: center;
+  margin: 16px 0 6px;
+}
+.mode-buttons, .scale-buttons, .wave-buttons, .octave {
+  display: flex; gap: 6px; align-items: center;
+  background: rgba(255,255,255,0.04);
+  padding: 6px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.btn, .mode-btn, .scale-btn, .wave-btn {
+  border: 1px solid transparent;
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  padding: 8px 14px; border-radius: 9px;
+  font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  transition: all .15s;
+}
+.btn:hover, .mode-btn:hover, .scale-btn:hover, .wave-btn:hover {
+  background: rgba(255,255,255,0.12); color: var(--text);
+}
+.mode-btn.active, .scale-btn.active, .wave-btn.active {
+  color: #07101f;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+}
+.oct-label { min-width: 38px; text-align: center; font-weight: 800; color: var(--text); }
+
+.theremin-info {
+  text-align: center; color: var(--muted); font-size: 0.9rem;
+  margin: 8px 0; padding: 8px;
+  background: rgba(124,92,255,0.1); border-radius: 10px;
+}
+footer { text-align: center; margin-top: 12px; }
+.now-playing { color: var(--accent-2); font-weight: 700; letter-spacing: 1px; min-height: 1.4rem; display: inline-block; }

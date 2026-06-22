@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Piano 🎹✋</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Air&nbsp;<span class="grad">Piano</span></h1>
+      <p class="tagline">Pinch your thumb &amp; index in the air over a key to play it. Both hands work.</p>
+    </header>
+
+    <div class="stage">
+      <div class="video-wrap">
+        <video id="video" playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="status" class="status">Loading model…</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="keys">🎹 Keys</button>
+        <button class="mode-btn" data-mode="theremin">🌊 Theremin</button>
+      </div>
+      <div class="octave">
+        <button id="octDown" class="btn">Octave −</button>
+        <span id="octLabel" class="oct-label">C4</span>
+        <button id="octUp" class="btn">Octave +</button>
+      </div>
+      <div class="scale-buttons">
+        <button class="scale-btn active" data-scale="major">Major</button>
+        <button class="scale-btn" data-scale="minor">Minor</button>
+        <button class="scale-btn" data-scale="penta">Pentatonic</button>
+        <button class="scale-btn" data-scale="chromatic">Chromatic</button>
+      </div>
+      <div class="wave-buttons">
+        <button class="wave-btn" data-wave="sine">Sine</button>
+        <button class="wave-btn active" data-wave="triangle">Triangle</button>
+        <button class="wave-btn" data-wave="sawtooth">Saw</button>
+        <button class="wave-btn" data-wave="square">Square</button>
+      </div>
+    </div>
+
+    <div id="thereminInfo" class="theremin-info" hidden>
+      Pinch to make sound. Hand <b>height</b> = pitch, hand <b>left/right</b> = volume.
+    </div>
+
+    <footer><span id="nowPlaying" class="now-playing">—</span></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
