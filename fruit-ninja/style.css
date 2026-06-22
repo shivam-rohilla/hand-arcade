@@ -75,6 +75,8 @@ h1 .grad {
   background: rgba(8,10,20,0.72); backdrop-filter: blur(6px);
   padding: 24px;
 }
+/* the `hidden` attribute must win over the display:flex above */
+.screen[hidden] { display: none; }
 .screen h2 { font-size: 2.4rem; }
 .screen p { color: var(--muted); line-height: 1.6; }
 .btn {
